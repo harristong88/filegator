@@ -8,6 +8,7 @@ WORKDIR /build
 COPY package.json package-lock.json ./
 RUN CYPRESS_INSTALL_BINARY=0 npm ci --legacy-peer-deps --ignore-scripts
 COPY frontend ./frontend
+COPY public ./public
 COPY babel.config.js vue.config.js postcss.config.js .eslintrc.js ./
 RUN NODE_OPTIONS=--openssl-legacy-provider npm run build
 

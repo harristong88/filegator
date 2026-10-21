@@ -8,6 +8,8 @@ All services are set with reasonable defaults. For regular users there is no nee
 
 You can edit `configuration.php` file to change the basic things like logo image, title, language and upload restrictions.
 
+The default logo is served locally from `img/logo.svg`, so it does not depend on an external website. Frontend builds copy it from `public/img/logo.svg`, including Docker builds. Existing custom configurations using the external FileGator logo URL can switch to `img/logo.svg`.
+
 
 Note: if you've made a mistake in configuration file (forgot to close a quote?) the script will fail to load or throw an error. Please use provided default `configuration_sample.php` to put everything back to normal.
 
@@ -16,7 +18,7 @@ Note: if you've made a mistake in configuration file (forgot to close a quote?) 
         'app_name' => 'FileGator',
         'app_version' => APP_VERSION,
         'language' => 'english',
-        'logo' => 'https://filegator.io/filegator_logo.svg',
+        'logo' => 'img/logo.svg',
         'upload_max_size' => 100 * 1024 * 1024, // 100MB
         'upload_chunk_size' => 1 * 1024 * 1024, // 1MB
         'upload_simultaneous' => 3,

@@ -61,6 +61,15 @@ try {
   assert.equal((await context.request.get(endpoint('getuser'),{headers:{'Cf-Access-Jwt-Assertion':bob}})).status(),403);
   const page=await context.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.goto(base);await page.locator('.navbar .logout').waitFor();
+  // The default logo must load from this installation without third-party access.
+  const logo=page.locator('.navbar .logo img');
+  await logo.waitFor();
+  assert.equal(await logo.getAttribute('src'),'img/logo.svg');
+  await page.waitForFunction(()=>{
+    const image=document.querySelector('.navbar .logo img');
+    return image && image.complete && image.naturalWidth>0;
+  });
+  assert.equal(new URL(await logo.evaluate(image=>image.currentSrc)).origin,new URL(base).origin);
   assert.equal(await page.locator('input[type=password]').count(),0);
   await page.locator('.navbar .profile').click();await page.getByText('Sign-in is managed by Cloudflare Access.').waitFor();assert.equal(await page.locator('input[type=password]').count(),0);
   await page.getByRole('button',{name:'Close',exact:true}).click();
