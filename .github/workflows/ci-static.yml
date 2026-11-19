@@ -16,6 +16,7 @@ jobs:
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
         with:
+          ini-values: session.upload_progress.enabled=0
           php-version: "8.3"
           extensions: zip, curl, openssl, mbstring, pdo_sqlite
 

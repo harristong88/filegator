@@ -10,7 +10,7 @@ visit: http://127.0.0.1:8080 login as admin/admin123
 ```
 
 ## Minimum Requirements
-- PHP 8.1+ (with php-zip extension)
+- PHP 8.3.36 or a newer PHP 8.3 security release (with php-zip extension)
 - Node 12 - 22
 
 ## Download precompiled build

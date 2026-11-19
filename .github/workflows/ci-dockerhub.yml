@@ -34,5 +34,6 @@ jobs:
         with:
           context: .
           platforms: linux/amd64
+          pull: true
           push: true
           tags: filegator/filegator:latest, filegator/filegator:${{ github.ref_name }}

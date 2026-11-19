@@ -35,5 +35,6 @@ jobs:
           context: .
           file: Dockerfile.multiarch
           platforms: linux/amd64,linux/arm/v7,linux/arm64/v8,linux/386
+          pull: true
           push: true
           tags: filegator/filegator:latest-multiarch, filegator/filegator:${{ github.ref_name }}-multiarch

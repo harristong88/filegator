@@ -15,7 +15,7 @@ See `docker-compose-dev.yml` for more informations about configurations and depe
 
 ## Project setup for development (Linux)
 
-You must have `git`, `php`, `node`, `npm`, and `composer` installed.
+You must have `git`, PHP 8.3.36 or a newer PHP 8.3 security release, `node`, `npm`, and `composer` installed. Do not bypass Composer platform requirements.
 
 ```
 git clone https://github.com/filegator/filegator.git
@@ -23,7 +23,7 @@ cd filegator
 cp configuration_sample.php configuration.php
 chmod -R 775 private/
 chmod -R 775 repository/
-composer install --ignore-platform-reqs
+composer install
 npm install
 npm run build
 ```

@@ -48,6 +48,30 @@ class FilesystemTest extends TestCase
         $this->resetTempDir();
     }
 
+    /**
+     * @dataProvider corruptedPaths
+     */
+    public function testRejectsCorruptedPathsBeforeWriting(string $name)
+    {
+        $this->expectException(\League\Flysystem\CorruptedPathDetected::class);
+        $this->storage->createFile('/', $name);
+    }
+
+    public function corruptedPaths(): array
+    {
+        return [
+            'control character' => ["file\x1b.txt"],
+            'malformed UTF-8' => ["file\x80.txt"],
+            'malformed UTF-8 hiding control character' => ["file\x80\x1b[2K.txt"],
+        ];
+    }
+
+    public function testAcceptsUnicodeFilenames()
+    {
+        $this->storage->createFile('/', '文件-é.txt');
+        $this->assertTrue($this->storage->fileExists('/文件-é.txt'));
+    }
+
     public function testGetDirectoryFileCount()
     {
         $this->storage->createFile('/', '1.txt');

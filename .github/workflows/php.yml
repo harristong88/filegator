@@ -9,7 +9,7 @@ jobs:
 
     strategy:
       matrix:
-        php-version: ['8.1', '8.2', '8.3']
+        php-version: ['8.3']
 
     steps:
     - name: Checkout
@@ -21,9 +21,13 @@ jobs:
         php-version: ${{ matrix.php-version }}
         extensions: mbstring, zip, sqlite3, pdo_sqlite, curl, openssl, filter
         coverage: xdebug
+        ini-values: session.upload_progress.enabled=0
 
     - name: Install dependencies
       run: composer install --no-interaction
+
+    - name: Audit PHP dependencies
+      run: composer audit --locked --abandoned=ignore
 
     - name: Copy configuration.php
       run: cp configuration_sample.php configuration.php

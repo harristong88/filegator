@@ -1,0 +1,17 @@
+{
+    "_hash": "a62b2d71247c61d9070411034f753f9559a4f72d3444582ca89fb222bc9ce714",
+    "patches": {
+        "league/flysystem": [
+            {
+                "package": "league/flysystem",
+                "description": "Reject malformed UTF-8 paths (CVE-2026-102601)",
+                "url": "patches/flysystem-reject-malformed-utf8.patch",
+                "sha256": "fee65439eac49211d13028485741c3b1a2980f6b8cabd50965307862856c30ae",
+                "depth": 1,
+                "extra": {
+                    "provenance": "root"
+                }
+            }
+        ]
+    }
+}

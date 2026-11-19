@@ -91,6 +91,11 @@ Check out the official [documentation](https://docs.filegator.io/) on how to dow
 - Too many files in the same directory can negatively impact performance
 
 ## Docker
+
+This fork requires PHP 8.3.36 or a newer PHP 8.3 security release. See the
+[security update and rebuild instructions](SECURITY.md#php-runtime-and-dependency-updates)
+for patching existing deployments.
+
 Check out [the official docker image](https://hub.docker.com/r/filegator/filegator) with instructions on how to use it
 
 Docker quick start:

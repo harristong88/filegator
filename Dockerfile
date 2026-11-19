@@ -1,4 +1,7 @@
 FROM php:8.3-apache AS runtime-base
+# Reject cached images predating the critical PHP security fixes.
+RUN php -r 'exit(PHP_VERSION_ID >= 80336 && PHP_VERSION_ID < 80400 ? 0 : 1);'
+COPY docker/php-security.ini /usr/local/etc/php/conf.d/zz-filegator-security.ini
 RUN apt-get update && apt-get install -y --no-install-recommends git unzip libzip-dev libcurl4-openssl-dev libonig-dev libsqlite3-dev libldap2-dev && rm -rf /var/lib/apt/lists/*
 RUN docker-php-ext-configure ldap --with-libdir=lib/$(dpkg-architecture --query DEB_HOST_MULTIARCH)/ && docker-php-ext-install zip curl mbstring pdo_sqlite ldap mysqli
 COPY --from=composer:2 /usr/bin/composer /usr/local/bin/composer

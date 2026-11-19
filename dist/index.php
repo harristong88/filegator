@@ -11,9 +11,10 @@
 
 error_reporting(E_ALL & ~E_DEPRECATED & ~E_STRICT);
 
-if (version_compare(PHP_VERSION, '8.1', '<')) {
-    echo 'Minimum requirement is PHP 8.1 You are using: ' . PHP_VERSION . "\n";
-    die;
+if (PHP_VERSION_ID < 80336 || PHP_VERSION_ID >= 80400) {
+    http_response_code(503);
+    echo 'FileGator requires PHP 8.3.36 or a newer PHP 8.3 security release.' . "\n";
+    exit;
 }
 
 if (! is_writable(__DIR__ . '/../private/logs/')) {

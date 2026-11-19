@@ -69,7 +69,7 @@ class SessionStorage implements Service, SessionStorageInterface
 
     private function getSession(): ?Session
     {
-        return $this->request->getSession();
+        return $this->request->hasSession() ? $this->request->getSession() : null;
     }
 
     public function migrate($destroy = false, $lifetime = null): bool
