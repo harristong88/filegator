@@ -27,7 +27,7 @@ $config['services']['Filegator\Services\Session\SessionStorageInterface']['confi
         'cookie_samesite' => 'Lax', 'cookie_secure' => true, 'cookie_httponly' => true,
     ], new Symfony\Component\HttpFoundation\Session\Storage\Handler\NativeFileSessionHandler($private . '/sessions'));
 };
-$config['services']['Filegator\Services\Tmpfs\TmpfsInterface']['config']['path'] = $private . '/tmp';
+$config['services']['Filegator\Services\Tmpfs\TmpfsInterface']['config']['path'] = $private . '/tmp/';
 $config['services']['Filegator\Services\Storage\Filesystem']['config']['adapter'] = static fn() => new League\Flysystem\Adapter\Local($root);
 $config['services']['Filegator\Services\Security\Security']['config']['csrf_key'] = $required('CF_CSRF_KEY');
 $external = [
